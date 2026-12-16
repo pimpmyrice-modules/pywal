@@ -1,0 +1,9 @@
+! X colors, in pywal's format
+*foreground: {{ normal.fg.hex }}
+*background: {{ normal.bg.hex }}
+*cursorColor: {{ term.color15.hex }}
+
+{% for i in range(16) -%}
+*.color{{ i }}: {{ term["color" ~ i].hex }}
+*color{{ i }}: {{ term["color" ~ i].hex }}
+{% endfor %}

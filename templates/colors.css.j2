@@ -1,0 +1,12 @@
+/* CSS variables, in pywal's format */
+:root {
+  --wallpaper: url({{ wallpaper.path | string | tojson }});
+
+  /* Special */
+  --background: {{ normal.bg }};
+  --foreground: {{ normal.fg }};
+  --cursor: {{ term.color15 }};
+
+  /* Colors */
+{% for i in range(16) %}  --color{{ i }}: {{ term["color" ~ i] }};
+{% endfor %}}

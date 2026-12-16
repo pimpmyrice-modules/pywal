@@ -1,0 +1,14 @@
+{#- Escape sequences that recolor a running terminal, as pywal writes them. Shells apply them with `cat ~/.cache/wal/sequences`. -#}
+{%- set osc = "\x1b]" -%}
+{%- set st = "\x1b\\" -%}
+{%- for i in range(16) -%}{{ osc }}4;{{ i }};{{ term["color" ~ i].hex }}{{ st }}{%- endfor -%}
+{{ osc }}10;{{ normal.fg.hex }}{{ st }}
+{{- osc }}11;{{ normal.bg.hex }}{{ st }}
+{{- osc }}12;{{ term.color15.hex }}{{ st }}
+{{- osc }}13;{{ normal.fg.hex }}{{ st }}
+{{- osc }}17;{{ normal.fg.hex }}{{ st }}
+{{- osc }}19;{{ normal.bg.hex }}{{ st }}
+{{- osc }}4;232;{{ normal.bg.hex }}{{ st }}
+{{- osc }}4;256;{{ normal.fg.hex }}{{ st }}
+{{- osc }}4;257;{{ normal.bg.hex }}{{ st }}
+{{- osc }}708;{{ normal.bg.hex }}{{ st }}
