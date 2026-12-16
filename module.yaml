@@ -7,6 +7,12 @@ on_events:
     -   action: file
         target: ~/.cache/wal/colors.json
     -   action: file
+        target: ~/.cache/wal/colors.sh
+    -   action: file
+        target: ~/.cache/wal/colors.css
+    -   action: file
+        target: ~/.cache/wal/colors.Xresources
+    -   action: file
         target: ~/.cache/wal/colors-wal.vim
     -   action: file
-        target: ~/.cache/wal/userContent.css
+        target: ~/.cache/wal/sequences
